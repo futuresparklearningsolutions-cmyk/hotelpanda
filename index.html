@@ -501,11 +501,12 @@ em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;letter
   .desk-panel,.compare-section,.cta{width:calc(100% - 24px);border-radius:26px;padding:64px 0}
   .board{grid-template-columns:repeat(3,1fr)}
   .step-grid{grid-template-columns:1fr;gap:14px}
-  .cmp-row{grid-template-columns:1fr 1fr}
-  .cmp-row > div:first-child{grid-column:1 / -1;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+  .cmp-row{grid-template-columns:1fr;align-items:stretch}
   .cmp-head{display:none}
-  .cmp-row > div{padding:12px 18px;font-size:.9rem}
-  .cmp-row > div:first-child{padding-top:18px}
+  .cmp-row > div{padding:6px 18px;font-size:.92rem}
+  .cmp-row > div:first-child{padding-top:18px;padding-bottom:2px;font-size:.95rem}
+  .cmp-row > div:nth-child(2){padding-bottom:8px;font-size:.88rem}
+  .cmp-row > div.cmp-good{margin:4px 12px 14px;border-radius:12px;padding:10px 14px}
   .mobile-cta{display:block}
   .p-card{width:320px}
   .cta{margin-bottom:72px}

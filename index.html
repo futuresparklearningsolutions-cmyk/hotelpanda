@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HotelPanda — Hotel management software for independent properties</title>
+<meta name="description" content="HotelPanda is hotel management software for independent hotels, guest houses and small resorts. Rooms, bookings, check-in, billing, housekeeping and reports in one place." />
+<meta name="theme-color" content="#0E3B32" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Fraunces:ital,wght@1,600&family=Inter:wght@400;500;600&display=swap" />
+<style>
+/* HotelPanda — own design system
+   palette: warm cream paper, deep forest green, brass accent */
+
+:root{
+  --paper:#FAF7F1;
+  --paper-2:#F2EDE3;
+  --ink:#12211E;
+  --ink-soft:#3C4A45;
+  --muted:#6C7A74;
+  --green-900:#0B2B25;
+  --green-800:#0E3B32;
+  --green-700:#135445;
+  --green-500:#17795F;
+  --green-300:#8FC7B3;
+  --mint:#E7F1EC;
+  --brass:#C99A3E;
+  --line:rgba(18,33,30,.10);
+  --line-soft:rgba(18,33,30,.06);
+  --white:#fff;
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow-sm:0 1px 2px rgba(18,33,30,.05), 0 6px 18px rgba(18,33,30,.05);
+  --shadow-md:0 2px 6px rgba(18,33,30,.06), 0 22px 50px rgba(18,33,30,.09);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Sora",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--green-800);color:#fff;padding:10px 16px;border-radius:0 0 12px 0;z-index:100}
+.skip:focus{left:0}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.wrap-narrow{max-width:860px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:15px;
+  padding:14px 24px;border-radius:999px;border:1px solid transparent;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, color .2s;
+  cursor:pointer;white-space:nowrap;
+}
+.btn .arrow{transition:transform .25s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.btn-solid{background:var(--green-800);color:#fff;box-shadow:0 10px 26px rgba(14,59,50,.22)}
+.btn-solid:hover{background:var(--green-900);transform:translateY(-1px);box-shadow:0 14px 30px rgba(14,59,50,.28)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:rgba(18,33,30,.04)}
+.btn-glass{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.32);backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.18)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-1px)}
+.btn-light{background:var(--paper);color:var(--green-900)}
+.btn-light:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.btn-block{width:100%;justify-content:center}
+
+/* ---------- nav ---------- */
+.nav-wrap{position:fixed;inset:16px 0 auto;z-index:60;padding:0 20px;pointer-events:none}
+.nav{
+  pointer-events:auto;
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;align-items:center;gap:18px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(18,33,30,.07);
+  border-radius:20px;
+  padding:10px 10px 10px 18px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .3s var(--ease), padding .3s var(--ease), background .3s;
+}
+.nav.is-stuck{box-shadow:var(--shadow-md);background:rgba(255,255,255,.97);padding:7px 8px 7px 16px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.brand em{font-style:normal;font-family:inherit;font-weight:800;color:var(--green-500)}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green-800);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:22px;height:22px;fill:#FAF7F1}
+.brand-mark svg .eye{fill:var(--green-800)}
+.nav-links{display:flex;align-items:center;gap:6px;margin-left:8px}
+.nav-links a{
+  font-size:14.5px;font-weight:500;color:var(--ink-soft);
+  padding:9px 12px;border-radius:999px;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:rgba(18,33,30,.05);color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0;cursor:pointer}
+.nav-burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:transform .25s, opacity .2s}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;isolation:isolate;
+  min-height:min(88vh,760px);
+  display:flex;align-items:center;justify-content:center;
+  padding:150px 24px 96px;
+  text-align:center;color:#fff;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:-2;
+  background-image:url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1800&q=70");
+  background-size:cover;background-position:center 42%;
+  transform:scale(1.03);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg, rgba(8,24,21,.82) 0%, rgba(8,24,21,.55) 40%, rgba(8,24,21,.88) 100%),
+    radial-gradient(120% 80% at 50% 10%, rgba(23,121,95,.35), transparent 60%);
+}
+.hero-inner{max-width:900px;margin:0 auto;position:relative}
+.hero-title{
+  font-size:clamp(2.3rem,5.4vw,4.4rem);
+  font-weight:800;line-height:1.03;letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.hero-title em{color:#9BD9BF;font-size:1.02em}
+.hero-sub{
+  margin:24px auto 0;max-width:640px;
+  font-size:clamp(1rem,1.6vw,1.14rem);
+  color:rgba(255,255,255,.86);line-height:1.65;text-wrap:pretty;
+}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero-chips{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;
+}
+.hero-chips li{
+  font-size:13px;font-weight:500;color:rgba(255,255,255,.82);
+  padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+}
+
+/* ---------- intro band ---------- */
+.intro-band{padding:76px 24px 8px;text-align:center;max-width:900px;margin:0 auto}
+.eyebrow{
+  font-family:"Sora",sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--green-500);
+}
+.intro-line{
+  margin-top:18px;font-family:"Sora",sans-serif;font-weight:600;
+  font-size:clamp(1.25rem,2.3vw,1.75rem);line-height:1.35;letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.tag-row li{
+  font-size:13px;color:var(--ink-soft);padding:7px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line-soft);box-shadow:0 1px 0 rgba(18,33,30,.02);
+}
+
+/* ---------- sections ---------- */
+.section{padding:96px 0}
+.h2{
+  font-size:clamp(1.85rem,3.7vw,2.85rem);letter-spacing:-.03em;
+  text-align:center;text-wrap:balance;
+}
+.h2 em{color:var(--green-500)}
+.h2-light{color:#fff}
+.h2-light em{color:#9BD9BF}
+.lede{
+  text-align:center;color:var(--muted);margin:16px auto 0;max-width:620px;
+  font-size:1.03rem;text-wrap:pretty;
+}
+.lede-light{color:rgba(255,255,255,.72)}
+
+/* ---------- property marquee ---------- */
+.property{padding-bottom:20px}
+.marquee{
+  margin-top:44px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.marquee-track{display:flex;gap:16px;width:max-content;animation:slide 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.p-card{
+  display:flex;gap:16px;align-items:center;
+  width:392px;flex:none;padding:16px;
+  background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.p-card img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
+.p-card h3{font-size:1rem;letter-spacing:-.015em}
+.p-card p{font-size:.87rem;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* ---------- desk panel ---------- */
+.desk-panel{
+  margin-top:56px;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(23,121,95,.55), transparent 62%),
+    linear-gradient(165deg, #0A2620 0%, #0E3B32 45%, #135445 100%);
+  color:#fff;
+  border-radius:34px;
+  width:calc(100% - 40px);max-width:1320px;margin-left:auto;margin-right:auto;
+  padding:88px 0 96px;
+}
+.desk-panel .eyebrow-light{color:#8FC7B3;text-align:center}
+.desk-panel .h2{margin-top:14px}
+
+.board-card{
+  margin-top:48px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.14);border-radius:26px;
+  padding:22px;backdrop-filter:blur(6px);
+  box-shadow:0 30px 70px rgba(0,0,0,.30);
+}
+.board-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.board-head h3{font-size:1.05rem}
+.board-sub{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:3px}
+.board-legend{display:flex;flex-wrap:wrap;gap:14px}
+.board-legend li{display:flex;align-items:center;gap:7px;font-size:.8rem;color:rgba(255,255,255,.72)}
+.board-legend b{color:#fff;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.in{background:#5AA9FF}
+.dot.ready{background:#4ED0A0}
+.dot.clean{background:#F2B44C}
+.dot.arrive{background:#B99BFF}
+
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.room{
+  background:#fff;color:var(--ink);border-radius:14px;padding:12px 12px 12px 14px;
+  display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden;
+  border-left:4px solid transparent;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.room:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.room.in{border-left-color:#2E7DD1}
+.room.ready{border-left-color:#22A97C}
+.room.clean{border-left-color:#E09B2D}
+.room.arrive{border-left-color:#8A6BE0}
+.rno{font-family:"Sora",sans-serif;font-weight:700;font-size:.95rem;letter-spacing:-.01em}
+.rname{font-size:.8rem;color:var(--muted)}
+.rstat{font-size:.72rem;font-weight:600;margin-top:6px;letter-spacing:.01em}
+.room.in .rstat{color:#2E7DD1}
+.room.ready .rstat{color:#1B8F68}
+.room.clean .rstat{color:#B87A16}
+.room.arrive .rstat{color:#7455CF}
+
+.board-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px}
+.board-note{font-size:.75rem;color:rgba(255,255,255,.45)}
+.board-actions{display:flex;flex-wrap:wrap;gap:8px}
+.board-actions li{
+  font-size:.78rem;color:rgba(255,255,255,.8);
+  padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+}
+
+/* bento */
+.bento{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:22px;
+}
+.b-card{
+  grid-column:span 2;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  border-radius:22px;padding:24px;
+  transition:background .25s, transform .25s var(--ease);
+}
+.b-card:hover{background:rgba(255,255,255,.085);transform:translateY(-2px)}
+.b-card.b-wide{grid-column:span 3}
+.b-card h3{font-size:1.02rem;color:#fff;margin-top:16px}
+.b-card p{font-size:.9rem;color:rgba(255,255,255,.68);margin-top:8px;line-height:1.55}
+.b-ico{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(143,199,179,.16);border:1px solid rgba(143,199,179,.28);
+}
+.b-ico svg{width:20px;height:20px;fill:none;stroke:#9BD9BF;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- steps ---------- */
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.step-num{
+  position:absolute;top:14px;right:20px;
+  font-family:"Sora",sans-serif;font-weight:800;font-size:3.4rem;
+  color:rgba(18,33,30,.055);line-height:1;
+}
+.step-ico{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--green-700),var(--green-500));
+  box-shadow:0 8px 18px rgba(19,84,69,.25);
+}
+.step-ico svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:1.05rem;margin-top:18px}
+.step p{font-size:.92rem;color:var(--muted);margin-top:8px;line-height:1.58}
+
+/* ---------- comparison ---------- */
+.compare-section{background:var(--paper-2);border-radius:34px;width:calc(100% - 40px);max-width:1320px;margin:0 auto;padding:88px 0}
+.compare{
+  margin-top:44px;background:#fff;border-radius:24px;overflow:hidden;
+  border:1px solid var(--line-soft);box-shadow:var(--shadow-md);
+}
+.cmp-row{
+  display:grid;grid-template-columns:.85fr 1.15fr 1.15fr;align-items:center;
+  border-bottom:1px solid var(--line-soft);
+}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row > div{padding:18px 22px;font-size:.94rem}
+.cmp-row > div:first-child{font-family:"Sora",sans-serif;font-weight:600;font-size:.92rem;letter-spacing:-.01em}
+.cmp-row > div:nth-child(2){color:var(--muted)}
+.cmp-row > div:nth-child(2)::before{content:"✕";color:#C3C8C4;margin-right:10px;font-size:.85em}
+.cmp-good{background:var(--green-800);color:#fff}
+.cmp-row > div.cmp-good::before{content:"✓";color:#9BD9BF;margin-right:10px;font-weight:700}
+.cmp-head > div{
+  font-family:"Sora",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);padding:16px 22px;
+}
+.cmp-head > div:nth-child(2)::before,.cmp-head > div.cmp-good::before{content:none}
+.cmp-head .cmp-good{color:#9BD9BF}
+
+/* ---------- included ---------- */
+.inc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.inc{
+  background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+}
+.inc img{width:100%;height:132px;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.inc-icon{background:var(--mint);border-color:rgba(23,121,95,.12)}
+.ico-tile{
+  width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(14,59,50,.10);margin-bottom:16px;
+}
+.ico-tile svg{width:24px;height:24px;fill:none;stroke:var(--green-500);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.inc h3{font-size:1rem;letter-spacing:-.015em}
+.inc p{font-size:.89rem;color:var(--muted);margin-top:7px;line-height:1.55}
+
+/* ---------- band ---------- */
+.band{
+  background:linear-gradient(100deg,#E7F1EC,#F4F0E7 55%,#E9F2ED);
+  border-top:1px solid rgba(23,121,95,.10);border-bottom:1px solid rgba(23,121,95,.10);
+  padding:44px 0;
+}
+.band-inner{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.band-title{font-family:"Sora",sans-serif;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.band-tags{display:flex;flex-wrap:wrap;gap:8px}
+.band-tags li{font-size:.8rem;color:var(--ink-soft);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(23,121,95,.14)}
+.band-link{font-family:"Sora",sans-serif;font-weight:600;font-size:.9rem;color:var(--green-700);border-bottom:1.5px solid rgba(19,84,69,.35);padding-bottom:2px}
+.band-link:hover{color:var(--green-900);border-color:var(--green-900)}
+
+/* ---------- talk ---------- */
+.talk-card{
+  display:grid;grid-template-columns:1fr 1fr;gap:44px;
+  background:#fff;border:1px solid var(--line-soft);border-radius:30px;
+  padding:44px;box-shadow:var(--shadow-md);
+}
+.talk-copy .h2{text-align:left}
+.talk-copy .lede{text-align:left;margin-left:0}
+.talk-points{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.talk-points li{display:flex;gap:12px;align-items:flex-start}
+.pt-ico{
+  width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green-700);
+  display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none;margin-top:2px;
+}
+.talk-points b{font-family:"Sora",sans-serif;font-weight:600;font-size:.94rem}
+.talk-points p{font-size:.87rem;color:var(--muted);margin-top:2px}
+.talk-form{display:flex;flex-direction:column;gap:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field span{font-size:.78rem;font-weight:600;color:var(--ink-soft);letter-spacing:.01em}
+.field input,.field textarea{
+  font-family:inherit;font-size:.95rem;color:var(--ink);
+  padding:13px 15px;border-radius:12px;border:1px solid rgba(18,33,30,.14);
+  background:#FCFBF8;transition:border-color .2s, box-shadow .2s, background .2s;
+  width:100%;resize:vertical;
+}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--green-500);background:#fff;
+  box-shadow:0 0 0 3px rgba(23,121,95,.12);
+}
+.field input.invalid{border-color:#C0463B;box-shadow:0 0 0 3px rgba(192,70,59,.12)}
+.form-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:2px}
+.form-note.ok{color:var(--green-700);font-weight:600}
+
+/* ---------- faq ---------- */
+.faq{padding-top:20px}
+.faq-list{margin-top:36px;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  background:#fff;border:1px solid var(--line-soft);border-radius:16px;
+  padding:0 20px;box-shadow:0 1px 2px rgba(18,33,30,.03);
+  transition:box-shadow .25s var(--ease);
+}
+.faq-item[open]{box-shadow:var(--shadow-sm)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:18px 0;
+  font-family:"Sora",sans-serif;font-weight:600;font-size:.97rem;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";width:28px;height:28px;border-radius:50%;flex:none;
+  background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-size:1rem;font-weight:400;transition:transform .25s var(--ease);
+}
+.faq-item[open] summary::after{content:"−";transform:rotate(180deg)}
+.faq-item p{padding:0 40px 20px 0;color:var(--muted);font-size:.93rem;line-height:1.6}
+
+/* ---------- cta ---------- */
+.cta{
+  margin:20px auto 96px;width:calc(100% - 40px);max-width:1320px;
+  background:
+    radial-gradient(70% 90% at 20% 0%, rgba(23,121,95,.55), transparent 60%),
+    linear-gradient(150deg,#0A2620,#0E3B32 60%,#135445);
+  border-radius:34px;padding:88px 24px;text-align:center;color:#fff;
+}
+.cta-title{font-size:clamp(1.9rem,3.8vw,2.9rem);letter-spacing:-.03em;text-wrap:balance}
+.cta-title em{color:#9BD9BF}
+.cta-sub{color:rgba(255,255,255,.72);margin:16px auto 30px;max-width:520px}
+
+/* ---------- footer ---------- */
+.footer{background:var(--green-900);color:#fff;padding:72px 0 0;overflow:hidden}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding-bottom:48px}
+.brand-foot .brand-name{color:#fff}
+.brand-foot .brand-mark{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16)}
+.brand-foot .brand-mark svg{fill:#FAF7F1}
+.brand-foot .brand-mark svg .eye{fill:var(--green-900)}
+.foot-brand p{font-size:.9rem;color:rgba(255,255,255,.55);margin-top:16px;max-width:300px;line-height:1.6}
+.foot-col{display:flex;flex-direction:column;gap:11px}
+.foot-col h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);font-weight:600;margin-bottom:4px}
+.foot-col a{font-size:.9rem;color:rgba(255,255,255,.72);transition:color .2s}
+.foot-col a:hover{color:#fff}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:22px 24px;border-top:1px solid rgba(255,255,255,.10);
+  font-size:.82rem;color:rgba(255,255,255,.5);
+}
+.wordmark{
+  font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.05em;
+  font-size:clamp(3rem,15.5vw,14rem);line-height:.82;
+  color:var(--green-500);opacity:.92;
+  text-align:center;white-space:nowrap;user-select:none;
+  transform:translateY(10px);
+}
+
+/* ---------- mobile sticky cta ---------- */
+.mobile-cta{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+  display:none;padding:8px;border-radius:999px;
+  background:rgba(250,247,241,.9);backdrop-filter:blur(12px);
+  border:1px solid rgba(18,33,30,.10);box-shadow:0 12px 30px rgba(18,33,30,.16);
+  transform:translateY(140%);transition:transform .35s var(--ease);
+}
+.mobile-cta.show{transform:translateY(0)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-burger{display:block;margin-left:auto}
+  .nav{flex-wrap:wrap;position:relative}
+  .nav.is-open .nav-links{
+    display:flex;flex-direction:column;align-items:stretch;order:3;
+    width:100%;gap:2px;margin-top:10px;padding-top:10px;
+    border-top:1px solid var(--line-soft);
+  }
+  .nav.is-open .nav-links a{padding:12px 14px;font-size:.95rem}
+  .nav.is-open .nav-cta{display:flex;flex-direction:column;order:4;width:100%;gap:8px;margin:8px 0 4px}
+  .nav.is-open .nav-cta .btn{width:100%;justify-content:center}
+  .bento{grid-template-columns:repeat(4,1fr)}
+  .b-card,.b-card.b-wide{grid-column:span 2}
+  .inc-grid{grid-template-columns:repeat(2,1fr)}
+  .talk-card{grid-template-columns:1fr;gap:32px;padding:32px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .section{padding:72px 0}
+  .hero{padding:130px 20px 80px;min-height:auto}
+  .desk-panel,.compare-section,.cta{width:calc(100% - 24px);border-radius:26px;padding:64px 0}
+  .board{grid-template-columns:repeat(3,1fr)}
+  .step-grid{grid-template-columns:1fr;gap:14px}
+  .cmp-row{grid-template-columns:1fr 1fr}
+  .cmp-row > div:first-child{grid-column:1 / -1;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+  .cmp-head{display:none}
+  .cmp-row > div{padding:12px 18px;font-size:.9rem}
+  .cmp-row > div:first-child{padding-top:18px}
+  .mobile-cta{display:block}
+  .p-card{width:320px}
+  .cta{margin-bottom:72px}
+}
+
+@media (max-width:620px){
+  .hero-title{font-size:clamp(2rem,8.6vw,2.7rem)}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .hero-chips li{font-size:12px}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:1fr}
+  .b-card,.b-card.b-wide{grid-column:span 1}
+  .inc-grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+  .band-inner{flex-direction:column;align-items:flex-start}
+  .talk-card{padding:24px}
+  .board-card{padding:16px}
+  .wordmark{font-size:19vw}
+  .footer{padding-bottom:64px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E3B32'/%3E%3Ccircle cx='11' cy='10' r='3.4' fill='%23FAF7F1'/%3E%3Ccircle cx='21' cy='10' r='3.4' fill='%23FAF7F1'/%3E%3Ccircle cx='16' cy='18' r='6.4' fill='%23FAF7F1'/%3E%3Ccircle cx='13.6' cy='16.6' r='1.5' fill='%230E3B32'/%3E%3Ccircle cx='18.4' cy='16.6' r='1.5' fill='%230E3B32'/%3E%3Cellipse cx='16' cy='20.4' rx='1.7' ry='1.2' fill='%230E3B32'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap" id="navWrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="HotelPanda home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="presentation"><circle cx="9" cy="8.5" r="3.6"/><circle cx="23" cy="8.5" r="3.6"/><circle cx="16" cy="18" r="8.6"/><circle class="eye" cx="12.8" cy="16" r="1.9"/><circle class="eye" cx="19.2" cy="16" r="1.9"/><ellipse class="eye" cx="16" cy="21" rx="2.1" ry="1.5"/></svg>
+      </span>
+      <span class="brand-name">Hotel<em>Panda</em></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#property">Product</a>
+      <a href="#desk">How it works</a>
+      <a href="#why">Why HotelPanda</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#talk">Talk to us</a>
+      <a class="btn btn-solid btn-sm" href="#talk">Request a walkthrough</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title">
+        Run the whole front desk<br />
+        from one <em>calm</em> screen.
+      </h1>
+      <p class="hero-sub">
+        HotelPanda is hotel management software for independent hotels, guest houses
+        and small resorts. Rooms, bookings, check-in, billing, housekeeping and
+        reports, all in one place.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-glass" href="#desk">See how it works</a>
+        <a class="btn btn-solid" href="#talk">Request a walkthrough <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="hero-chips">
+        <li>GST-ready billing</li>
+        <li>Runs in the browser</li>
+        <li>Built for small teams</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="intro-band" aria-label="What HotelPanda is">
+    <p class="eyebrow">Hotel management software for independent properties</p>
+    <p class="intro-line">
+      Every room, every bill and every arrival in one place — so the desk stays calm
+      even on a full house night.
+    </p>
+    <ul class="tag-row">
+      <li>Rooms &amp; inventory</li>
+      <li>Bookings</li>
+      <li>Check-in / check-out</li>
+      <li>Billing &amp; payments</li>
+      <li>Housekeeping</li>
+      <li>Reports</li>
+    </ul>
+  </section>
+
+  <section class="section property" id="property">
+    <div class="wrap">
+      <h2 class="h2">Built for the way <em>your</em> property runs.</h2>
+      <p class="lede">Room types, tariffs and check-in steps that fit the kind of place you run.</p>
+    </div>
+
+    <div class="marquee" role="list" aria-label="Kinds of properties">
+      <div class="marquee-track">
+        <article class="p-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=320&h=320&q=65" alt="Hotel room interior" loading="lazy" width="320" height="320" />
+          <div>
+            <h3>Independent hotels</h3>
+            <p>Room types, tariffs and a desk that stays in step with housekeeping.</p>
+          </div>
+        </article>
+        <article class="p-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=320&h=320&q=65" alt="Guest house bedroom" loading="lazy" width="320" height="320" />
+          <div>
+            <h3>Guest houses</h3>
+            <p>Advance, ID note and checkout, kept simple for a small team.</p>
+          </div>
+        </article>
+        <article class="p-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=320&h=320&q=65" alt="Boutique stay interior" loading="lazy" width="320" height="320" />
+          <div>
+            <h3>Boutique stays</h3>
+            <p>Fewer rooms, more attention. The details stay on one screen.</p>
+          </div>
+        </article>
+        <article class="p-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=320&h=320&q=65" alt="Homestay bedroom" loading="lazy" width="320" height="320" />
+          <div>
+            <h3>Homestays &amp; B&amp;Bs</h3>
+            <p>Guest history, breakfast notes and housekeeping in one place.</p>
+          </div>
+        </article>
+        <article class="p-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=320&h=320&q=65" alt="Resort pool and villas" loading="lazy" width="320" height="320" />
+          <div>
+            <h3>Small resorts</h3>
+            <p>Cottages, packages and a board that shows every unit at a glance.</p>
+          </div>
+        </article>
+        <article class="p-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=320&h=320&q=65" alt="Serviced apartment building" loading="lazy" width="320" height="320" />
+          <div>
+            <h3>Serviced apartments</h3>
+            <p>Long stays, monthly billing and repeat guests who come back.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section desk-panel" id="desk">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-light">The room board</p>
+      <h2 class="h2 h2-light">One screen. <em>The whole desk.</em></h2>
+      <p class="lede lede-light">
+        See who is in, who is arriving and which room is being cleaned. Open any room
+        to check out, take an advance or shift the guest.
+      </p>
+
+      <div class="board-card">
+        <div class="board-head">
+          <div>
+            <h3>Rooms today</h3>
+            <p class="board-sub">15 rooms · 3 floors</p>
+          </div>
+          <ul class="board-legend">
+            <li><span class="dot in"></span> In-house <b>7</b></li>
+            <li><span class="dot ready"></span> Ready <b>4</b></li>
+            <li><span class="dot clean"></span> Cleaning <b>2</b></li>
+            <li><span class="dot arrive"></span> Arriving <b>2</b></li>
+          </ul>
+        </div>
+
+        <div class="board">
+          <div class="room in"><span class="rno">101</span><span class="rname">R. Sharma</span><span class="rstat">In-house</span></div>
+          <div class="room ready"><span class="rno">102</span><span class="rname">Deluxe</span><span class="rstat">Ready</span></div>
+          <div class="room in"><span class="rno">103</span><span class="rname">A. Khan</span><span class="rstat">In-house</span></div>
+          <div class="room clean"><span class="rno">104</span><span class="rname">Standard</span><span class="rstat">Cleaning</span></div>
+          <div class="room arrive"><span class="rno">105</span><span class="rname">P. Patil</span><span class="rstat">Arriving</span></div>
+          <div class="room in"><span class="rno">201</span><span class="rname">S. Iyer</span><span class="rstat">In-house</span></div>
+          <div class="room in"><span class="rno">202</span><span class="rname">M. Joshi</span><span class="rstat">In-house</span></div>
+          <div class="room clean"><span class="rno">203</span><span class="rname">Deluxe</span><span class="rstat">Cleaning</span></div>
+          <div class="room ready"><span class="rno">204</span><span class="rname">Suite</span><span class="rstat">Ready</span></div>
+          <div class="room in"><span class="rno">205</span><span class="rname">K. Rao</span><span class="rstat">In-house</span></div>
+          <div class="room ready"><span class="rno">301</span><span class="rname">Deluxe</span><span class="rstat">Ready</span></div>
+          <div class="room in"><span class="rno">302</span><span class="rname">N. Desai</span><span class="rstat">In-house</span></div>
+          <div class="room arrive"><span class="rno">303</span><span class="rname">V. Kulkarni</span><span class="rstat">Arriving</span></div>
+          <div class="room in"><span class="rno">304</span><span class="rname">T. Shaikh</span><span class="rstat">In-house</span></div>
+          <div class="room ready"><span class="rno">305</span><span class="rname">Suite</span><span class="rstat">Ready</span></div>
+        </div>
+
+        <div class="board-foot">
+          <span class="board-note">Example data</span>
+          <ul class="board-actions">
+            <li>Room grid</li><li>Fast check-in</li><li>ID note</li><li>Room shift</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bento">
+        <article class="b-card b-wide">
+          <span class="b-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 20V9.5L12 4l9 5.5V20"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <h3>Rooms &amp; inventory</h3>
+          <p>Room types, tariffs, extras and the rooms you have blocked for maintenance — all in one list you control.</p>
+        </article>
+        <article class="b-card">
+          <span class="b-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          </span>
+          <h3>Bookings &amp; check-in</h3>
+          <p>Arrivals, stays and departures on one calendar, with advance, ID note and checkout on the same room card.</p>
+        </article>
+        <article class="b-card">
+          <span class="b-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>
+          </span>
+          <h3>Billing &amp; payments</h3>
+          <p>One folio per stay: room charges, extras, tax lines, part payments and dues that stay visible.</p>
+        </article>
+        <article class="b-card">
+          <span class="b-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20v-6l5-3 5 3v6"/><circle cx="12" cy="7" r="2.4"/></svg>
+          </span>
+          <h3>Housekeeping</h3>
+          <p>Room status changes at the desk, so cleaning is never a phone call across the building.</p>
+        </article>
+        <article class="b-card b-wide">
+          <span class="b-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg>
+          </span>
+          <h3>Reports &amp; owner view</h3>
+          <p>Occupancy, room revenue, collections and dues, ready to read at the end of the day — on the desk or on your phone.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section steps">
+    <div class="wrap">
+      <h2 class="h2">Start in <em>three</em> simple steps.</h2>
+      <p class="lede">No new hardware. No long training.</p>
+      <div class="step-grid">
+        <article class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <span class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+          </span>
+          <h3>Tell us about your property</h3>
+          <p>Share your room list, tariffs and tax details. We help you put them in, so the first day is not a data-entry day.</p>
+        </article>
+        <article class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <span class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 4h5v5"/><path d="M19 4l-7 7"/><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/></svg>
+          </span>
+          <h3>Your team starts at the desk</h3>
+          <p>Check-in, billing and the room board are learned in one sitting. The same screens a front desk already thinks in.</p>
+        </article>
+        <article class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <span class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 2 5-6"/></svg>
+          </span>
+          <h3>See your numbers each evening</h3>
+          <p>Occupancy, collections and dues in one report, instead of a late-night count on paper.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare-section" id="why">
+    <div class="wrap">
+      <h2 class="h2">What changes <em>from day one.</em></h2>
+      <p class="lede">The same desk jobs, without the register and the spreadsheet.</p>
+
+      <div class="compare" role="table" aria-label="Register and spreadsheet compared with HotelPanda">
+        <div class="cmp-row cmp-head" role="row">
+          <div role="columnheader">Desk job</div>
+          <div role="columnheader">Register / spreadsheet</div>
+          <div class="cmp-good" role="columnheader">With HotelPanda</div>
+        </div>
+        <div class="cmp-row" role="row"><div role="cell">Guest check-in</div><div role="cell">Details copied into a register</div><div class="cmp-good" role="cell">Arrival, stay and checkout on one room card</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Room status</div><div role="cell">Ask housekeeping, or guess</div><div class="cmp-good" role="cell">Live board: in-house, ready, cleaning</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Bookings</div><div role="cell">A diary, phone calls and crossed-out lines</div><div class="cmp-good" role="cell">One calendar for every booking</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Billing</div><div role="cell">Bill written by hand, tax worked out separately</div><div class="cmp-good" role="cell">Invoice with the right tax lines, in one step</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Payments</div><div role="cell">Advance and balance noted on paper</div><div class="cmp-good" role="cell">Part payments, split payments and dues tracked</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Housekeeping</div><div role="cell">Verbal updates across the building</div><div class="cmp-good" role="cell">Room status updated from the desk</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Daily numbers</div><div role="cell">Counted late at night</div><div class="cmp-good" role="cell">Occupancy, collections and dues ready each evening</div></div>
+        <div class="cmp-row" role="row"><div role="cell">Owner view</div><div role="cell">Call the desk to ask</div><div class="cmp-good" role="cell">Open the same board from your phone</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section included">
+    <div class="wrap">
+      <h2 class="h2">More than a register. <em>A helping hand.</em></h2>
+      <p class="lede">The small things that make a desk day easier.</p>
+      <div class="inc-grid">
+        <article class="inc">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=480&h=300&q=65" alt="Hotel room prepared for a guest" loading="lazy" width="480" height="300" />
+          <h3>Set up with you</h3>
+          <p>Rooms, rates and tax details are added with you before the desk goes live.</p>
+        </article>
+        <article class="inc inc-icon">
+          <span class="ico-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <h3>Works in the browser</h3>
+          <p>Phone, tablet or the computer already at the desk. Nothing to install.</p>
+        </article>
+        <article class="inc inc-icon">
+          <span class="ico-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h6M9 17h4"/></svg>
+          </span>
+          <h3>GST-ready billing</h3>
+          <p>Invoices carry the tax lines you set, so the guest copy and your accountant's copy match.</p>
+        </article>
+        <article class="inc inc-icon">
+          <span class="ico-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Guest history</h3>
+          <p>Every stay, preference and pending due in one guest record.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <p class="band-title">Made for properties that run on a real front desk</p>
+      <ul class="band-tags">
+        <li>Independent hotels</li><li>Guest houses</li><li>Boutique stays</li><li>Homestays</li><li>Small resorts</li>
+      </ul>
+      <a class="band-link" href="#talk">Request a walkthrough <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section talk" id="talk">
+    <div class="wrap">
+      <div class="talk-card">
+        <div class="talk-copy">
+          <h2 class="h2">Talk to us</h2>
+          <p class="lede">Leave your number. We will call you, show you the board with your own room list, and answer what your desk needs.</p>
+          <ul class="talk-points">
+            <li><span class="pt-ico" aria-hidden="true">✓</span><div><b>A walkthrough, not a sales pitch</b><p>Your rooms, your rates, your questions.</p></div></li>
+            <li><span class="pt-ico" aria-hidden="true">✓</span><div><b>See it before you decide</b><p>No card needed to look.</p></div></li>
+            <li><span class="pt-ico" aria-hidden="true">✓</span><div><b>Ask about your setup</b><p>Bring the room list you already have.</p></div></li>
+          </ul>
+        </div>
+        <form class="talk-form" id="talkForm" novalidate>
+          <div class="field-row">
+            <label class="field"><span>Your name *</span><input type="text" name="name" autocomplete="name" required /></label>
+            <label class="field"><span>Phone number *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required /></label>
+          </div>
+          <label class="field"><span>Property name</span><input type="text" name="property" autocomplete="organization" /></label>
+          <label class="field"><span>How many rooms? Anything you want to ask?</span><textarea name="message" rows="3"></textarea></label>
+          <button class="btn btn-dark btn-block" type="submit">Request a call back <span aria-hidden="true">→</span></button>
+          <p class="form-note" id="formNote">Design preview — this form is not connected to an inbox yet.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="wrap wrap-narrow">
+      <h2 class="h2">Still have <em>questions?</em></h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do we need new hardware?</summary>
+          <p>No. HotelPanda runs in a browser on the computer already at the desk. A phone or tablet works too, for the owner or the manager on the move.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can we keep our own room numbers and tariffs?</summary>
+          <p>Yes. Your rooms, room types, tariffs and extras are yours to set, and you can change them whenever the season changes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does setup take?</summary>
+          <p>Most of the work is your room list and rates. Once those are in, the desk can start taking arrivals the same day.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What about GST on invoices?</summary>
+          <p>Invoices carry the tax lines you set, so the bill given to the guest and the copy your accountant sees match.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can more than one person use it?</summary>
+          <p>Yes. The desk, the manager and the owner can each sign in and see the parts of the board their work needs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where does our data live?</summary>
+          <p>Your property's data stays in your own account. Only the people you add can see your rooms and your guests.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <h2 class="cta-title">A calmer front desk <em>starts here.</em></h2>
+      <p class="cta-sub">Show us your room list. We will show you the board.</p>
+      <a class="btn btn-light" href="#talk">Request a walkthrough <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <div class="foot-brand">
+      <a class="brand brand-foot" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="presentation"><circle cx="9" cy="8.5" r="3.6"/><circle cx="23" cy="8.5" r="3.6"/><circle cx="16" cy="18" r="8.6"/><circle class="eye" cx="12.8" cy="16" r="1.9"/><circle class="eye" cx="19.2" cy="16" r="1.9"/><ellipse class="eye" cx="16" cy="21" rx="2.1" ry="1.5"/></svg>
+        </span>
+        <span class="brand-name">Hotel<em>Panda</em></span>
+      </a>
+      <p>Hotel management software for independent hotels, guest houses and small resorts.</p>
+    </div>
+    <nav class="foot-col" aria-label="Product">
+      <h4>Product</h4>
+      <a href="#desk">Room board</a>
+      <a href="#desk">Bookings &amp; check-in</a>
+      <a href="#desk">Billing &amp; payments</a>
+      <a href="#desk">Housekeeping</a>
+      <a href="#desk">Reports</a>
+    </nav>
+    <nav class="foot-col" aria-label="Learn">
+      <h4>Learn</h4>
+      <a href="#property">Who it is for</a>
+      <a href="#why">What changes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <nav class="foot-col" aria-label="Contact">
+      <h4>Contact</h4>
+      <a href="#talk">Request a walkthrough</a>
+      <a href="#talk">Talk to us</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 HotelPanda</p>
+    <p class="foot-note">Design preview</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">HotelPanda</div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn btn-solid btn-block" href="#talk">Request a walkthrough</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- floating nav state ---- */
+  var navWrap = document.getElementById("navWrap");
+  var nav = navWrap ? navWrap.querySelector(".nav") : null;
+  function onScroll() {
+    if (!nav) return;
+    var stuck = window.scrollY > 12;
+    nav.classList.toggle("is-stuck", stuck);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---- mobile menu ---- */
+  var burger = document.getElementById("burger");
+  if (burger && nav) {
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    nav.querySelectorAll(".nav-links a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!nav.contains(e.target)) {
+        nav.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---- seamless marquee: duplicate the track once ---- */
+  var track = document.querySelector(".marquee-track");
+  if (track && !reduce) {
+    track.innerHTML = track.innerHTML + track.innerHTML;
+  }
+
+  /* ---- reveal on scroll ---- */
+  var targets = document.querySelectorAll(
+    ".section .wrap > *, .board-card, .bento .b-card, .step, .inc, .cmp-row, .talk-card, .faq-item"
+  );
+  targets.forEach(function (el) { el.classList.add("reveal"); });
+
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var siblings = Array.prototype.slice.call(el.parentNode.children);
+          var idx = siblings.indexOf(el);
+          el.style.transitionDelay = Math.min(idx, 5) * 55 + "ms";
+          el.classList.add("in");
+          io.unobserve(el);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---- mobile sticky CTA: show after the hero, hide over the form ---- */
+  var mobileCta = document.getElementById("mobileCta");
+  var talkSection = document.getElementById("talk");
+  if (mobileCta) {
+    var updateCta = function () {
+      var pastHero = window.scrollY > window.innerHeight * 0.7;
+      var formVisible = false;
+      if (talkSection) {
+        var r = talkSection.getBoundingClientRect();
+        formVisible = r.top < window.innerHeight * 0.85 && r.bottom > 0;
+      }
+      mobileCta.classList.toggle("show", pastHero && !formVisible);
+    };
+    window.addEventListener("scroll", updateCta, { passive: true });
+    window.addEventListener("resize", updateCta);
+    updateCta();
+  }
+
+  /* ---- talk form (design preview: nothing is sent) ---- */
+  var form = document.getElementById("talkForm");
+  var note = document.getElementById("formNote");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      ["name", "phone"].forEach(function (n) {
+        var input = form.querySelector('[name="' + n + '"]');
+        if (!input) return;
+        var bad = input.value.trim() === "";
+        input.classList.toggle("invalid", bad);
+        if (bad) ok = false;
+      });
+      if (!note) return;
+      if (!ok) {
+        note.textContent = "Please add your name and phone number.";
+        note.classList.remove("ok");
+        return;
+      }
+      note.textContent = "Thanks. This is a design preview, so nothing was sent — connect a number or inbox before going live.";
+      note.classList.add("ok");
+      form.reset();
+    });
+    form.querySelectorAll("input, textarea").forEach(function (input) {
+      input.addEventListener("input", function () {
+        input.classList.remove("invalid");
+      });
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
